@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ngtime — Новый год идёт по миру: где уже наступил, а где ещё ждут</title>
+  <meta name="description" content="Новогодняя волна в реальном времени: все страны и территории по часовым поясам, от Кирибати до Гавайев. Киев — ориентир. Когда в поясе наступает полночь, на сайте гремит салют.">
+  <meta name="theme-color" content="#050715">
+  <link rel="canonical" href="https://andriistol.github.io/ngtime/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andriistol.github.io/ngtime/">
+  <meta property="og:title" content="ngtime — Новый год идёт по миру">
+  <meta property="og:description" content="Смотрите, где уже встретили Новый год, где празднуют прямо сейчас, а где ещё ждут полуночи. Ориентир — Киев.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://andriistol.github.io/ngtime/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ngtime — Новый год идёт по миру. Часы Киева и обратный отсчёт до полуночи">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://flagcdn.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Фоновые слои -->
+  <div class="bg-aurora" aria-hidden="true">
+    <span class="aurora aurora-1"></span>
+    <span class="aurora aurora-2"></span>
+    <span class="aurora aurora-3"></span>
+  </div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <!-- Салют -->
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <!-- Поздравление -->
+  <div class="celebration" id="celebration" role="status" aria-live="polite" aria-atomic="true">
+    <div class="celebration-inner">
+      <span class="celebration-kicker">С Новым годом!</span>
+      <strong class="celebration-title" id="celebration-title"></strong>
+      <span class="celebration-sub" id="celebration-sub"></span>
+    </div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="logo" href="#top" title="Наверх">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 1.4c.6 5.7 4.9 10 10.6 10.6-5.7.6-10 4.9-10.6 10.6C11.4 16.9 7.1 12.6 1.4 12 7.1 11.4 11.4 7.1 12 1.4Z" fill="currentColor"/></svg>
+        </span>
+        <span class="logo-text">ngtime</span>
+        <span class="logo-sub">новогодняя волна</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="utc-pill" title="Всемирное координированное время">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="utc-label">UTC</span>
+          <time id="utc-clock">--:--:--</time>
+        </div>
+        <button class="btn btn-spark" id="test-fireworks" type="button" title="Показать, как выглядит салют">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.6 5.7 4.9 10 10.6 10.6-5.7.6-10 4.9-10.6 10.6C11.4 16.9 7.1 12.6 1.4 12 7.1 11.4 11.4 7.1 12 1.4Z" fill="currentColor"/></svg>
+          Салют
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Герой -->
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Новогодняя волна <span id="target-year">2027</span>
+          <span class="eyebrow-sep" aria-hidden="true"></span>
+          <span id="eyebrow-date">31 декабря</span>
+        </div>
+        <h1>Новый год <span class="grad">идёт по миру</span></h1>
+        <p class="lead">
+          Смотрите в реальном времени, где уже встретили <span class="nowrap"><span class="year-inline">2027</span>-й</span>,
+          где празднуют прямо сейчас, а где ещё ждут полуночи. Ориентир — Киев:
+          он отмечен на волне и в списке.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#countries">
+            Все страны и территории
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="btn btn-ghost" id="hero-fireworks" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.4c.6 5.7 4.9 10 10.6 10.6-5.7.6-10 4.9-10.6 10.6C11.4 16.9 7.1 12.6 1.4 12 7.1 11.4 11.4 7.1 12 1.4Z" fill="currentColor"/></svg>
+            Запустить салют
+          </button>
+        </div>
+        <dl class="stats" aria-label="Статистика в реальном времени">
+          <div class="stat">
+            <dt>Уже встретили</dt>
+            <dd><span id="stat-passed">—</span><small id="stat-passed-unit">локаций</small></dd>
+          </div>
+          <div class="stat">
+            <dt>Ещё ждут</dt>
+            <dd><span id="stat-waiting">—</span><small id="stat-waiting-unit">локаций</small></dd>
+          </div>
+          <div class="stat">
+            <dt>В списке</dt>
+            <dd><span id="stat-total">—</span><small>стран и территорий</small></dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="kyiv-card" id="kyiv-card" aria-label="Текущее время и Новый год в Киеве">
+        <div class="kyiv-flag-bg" aria-hidden="true"></div>
+        <div class="kyiv-top">
+          <div class="place">
+            <img class="flag flag-lg" src="https://flagcdn.com/w80/ua.png" srcset="https://flagcdn.com/w160/ua.png 2x" width="46" height="32" alt="Флаг Украины">
+            <div class="place-text">
+              <span class="place-title">Киев</span>
+              <span class="place-sub">Украина · <span id="kyiv-utc">UTC+2</span></span>
+            </div>
+          </div>
+          <span class="pin-badge" id="kyiv-badge"><span class="pin-dot" aria-hidden="true"></span> Ориентир</span>
+        </div>
+
+        <div class="kyiv-time" id="kyiv-time">--:--:--</div>
+        <div class="kyiv-date" id="kyiv-date">—</div>
+
+        <div class="kyiv-sep" aria-hidden="true"></div>
+
+        <div class="kyiv-count">
+          <span class="kyiv-count-label" id="kyiv-count-label">До Нового года в Киеве</span>
+          <div class="countdown" id="kyiv-countdown">--:--:--</div>
+          <span class="kyiv-count-note" id="kyiv-count-note">—</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Волна Нового года -->
+    <section class="wave-section container" aria-labelledby="wave-title">
+      <div class="wave-card">
+        <div class="wave-head">
+          <div>
+            <span class="section-kicker">В прямом эфире</span>
+            <h2 class="wave-title" id="wave-title">Волна Нового года</h2>
+            <p class="wave-sub">Полночь движется с востока на запад — от UTC+14 до UTC−12. Золотое — уже <span class="year-inline">2027</span>, синее — ещё ждёт.</p>
+          </div>
+          <div class="wave-legend" aria-hidden="true">
+            <span><i class="legend-dot legend-done"></i> уже встретили</span>
+            <span><i class="legend-dot legend-wait"></i> ещё ждут</span>
+          </div>
+        </div>
+
+        <div class="wave-scroll">
+          <div class="wave-plot" id="wave-plot">
+            <div class="wave-stage" id="wave-stage">
+              <div class="wave-kyiv" id="wave-kyiv" title="Киев — ваш ориентир">
+                <span class="wave-kyiv-pill">
+                  <img src="https://flagcdn.com/w40/ua.png" width="18" height="13" alt="" loading="lazy">
+                  Киев · <span id="wave-kyiv-offset">UTC+2</span>
+                </span>
+              </div>
+              <div class="wave-now-label" id="wave-now-label">Полночь сейчас</div>
+              <div class="wave-track" id="wave-track">
+                <div class="wave-done" id="wave-done"></div>
+                <div class="wave-ticks" id="wave-ticks" aria-hidden="true"></div>
+                <div class="wave-now" id="wave-now" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="wave-axis" id="wave-axis" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="wave-info-grid">
+          <div class="wave-info wave-info-next">
+            <span class="wave-info-label"><i class="legend-dot legend-wait"></i> Следующий Новый год</span>
+            <strong class="wave-info-title" id="next-place">—</strong>
+            <span class="wave-info-value" id="next-countdown">—</span>
+          </div>
+          <div class="wave-info wave-info-now">
+            <span class="wave-info-label"><i class="legend-dot legend-now"></i> Празднуют прямо сейчас</span>
+            <strong class="wave-info-title" id="current-place">—</strong>
+            <span class="wave-info-value" id="current-count">—</span>
+          </div>
+          <div class="wave-info wave-info-last">
+            <span class="wave-info-label"><i class="legend-dot legend-last"></i> Последними встретят</span>
+            <strong class="wave-info-title" id="last-place">—</strong>
+            <span class="wave-info-value" id="last-ago">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Список -->
+    <section class="countries container" id="countries" aria-labelledby="countries-title">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <span class="section-kicker">Все страны и территории</span>
+          <h2 id="countries-title">От Кирибати до Гавайев</h2>
+          <p>
+            Карточки идут по часовым поясам: чем выше — тем раньше там наступает Новый год.
+            Под каждой датой подписано, на сколько часов этот пояс <strong>раньше или позже Киева</strong>.
+            Россия и её города в список не включены.
+          </p>
+        </div>
+        <div class="section-count" aria-hidden="true">
+          <strong id="section-count">—</strong>
+          <span>локаций<br>в списке</span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Фильтр по статусу">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Все <span class="filter-count" id="count-all">—</span></button>
+          <button class="filter" type="button" data-filter="passed" aria-pressed="false">Уже <span class="year-inline">2027</span> <span class="filter-count" id="count-passed">—</span></button>
+          <button class="filter" type="button" data-filter="waiting" aria-pressed="false">Ещё ждут <span class="filter-count" id="count-waiting">—</span></button>
+        </div>
+        <div class="offset-nav-wrap">
+          <div class="offset-nav" id="offset-nav" aria-label="Быстрый переход к часовому поясу"></div>
+        </div>
+      </div>
+
+      <div class="timeline" id="timeline" aria-live="off"></div>
+      <div class="empty" id="empty" hidden>
+        <span class="empty-icon" aria-hidden="true">🌙</span>
+        <strong id="empty-title">Пока никто не встретил Новый год</strong>
+        <span id="empty-text">Самая первая полночь — в UTC+14, в Кирибати. Загляните сюда ближе к 10:00 UTC.</span>
+      </div>
+
+      <noscript>
+        <p class="noscript">Для работы сайта нужен JavaScript — он считает время в каждом часовом поясе.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 1.4c.6 5.7 4.9 10 10.6 10.6-5.7.6-10 4.9-10.6 10.6C11.4 16.9 7.1 12.6 1.4 12 7.1 11.4 11.4 7.1 12 1.4Z" fill="currentColor"/></svg>
+        </span>
+        <strong>ngtime</strong>
+        <span>Новый год идёт по миру</span>
+      </div>
+      <p>Время и смещения считаются прямо в браузере по базе часовых поясов IANA. Россия и её города намеренно не включены в список. Флаги — flagcdn.com.</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Наверх" title="Наверх">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="js/data.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
